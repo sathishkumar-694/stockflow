@@ -5,6 +5,7 @@ import { ProtectedRoute } from './app/ProtectedRoute.jsx'
 import { AppShell } from './components/AppShell.jsx'
 import { LoginPage } from './features/auth/LoginPage.jsx'
 import { RegisterPage } from './features/auth/RegisterPage.jsx'
+import { ProductsPage } from './features/products/ProductsPage.jsx'
 import { SuppliersPage } from './features/suppliers/SuppliersPage.jsx'
 
 function GuestRoute() {
@@ -45,6 +46,7 @@ function AppRoutes() {
         <Route element={<AppShell />}>
           <Route path="/app" element={<InventoryHome />} />
           <Route path="/app/suppliers" element={<SuppliersPage />} />
+          <Route path="/app/products" element={<ProductsPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/app" replace />} />

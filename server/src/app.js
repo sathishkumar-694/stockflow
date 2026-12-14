@@ -6,6 +6,7 @@ import { env } from './config/env.js'
 import { errorHandler } from './middleware/errorHandler.js'
 import { notFound } from './middleware/notFound.js'
 import { createAuthRoutes } from './features/auth/auth.routes.js'
+import { createProductsRoutes } from './features/products/products.routes.js'
 import { createSuppliersRoutes } from './features/suppliers/suppliers.routes.js'
 
 export function createApp() {
@@ -17,6 +18,7 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }))
   app.use('/api/v1/auth', createAuthRoutes())
   app.use('/api/v1/suppliers', createSuppliersRoutes())
+  app.use('/api/v1/products', createProductsRoutes())
 
   app.get('/api/v1/health', (_request, response) => {
     const dbConnected = mongoose.connection.readyState === 1
