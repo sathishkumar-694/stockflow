@@ -87,7 +87,11 @@ export function SuppliersPage() {
       } else {
         await archiveSupplier(supplier.id)
       }
-      reload()
+      if (items.length === 1 && filters.page > 1) {
+        setFilters((prev) => ({ ...prev, page: prev.page - 1 }))
+      } else {
+        reload()
+      }
     } catch (requestError) {
       setActionError(requestError)
     }

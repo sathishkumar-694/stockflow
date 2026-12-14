@@ -13,6 +13,18 @@ export function formatMinorCurrency(minorUnits) {
   return currencyFormatter.format(value / 100)
 }
 
+export function parseNonNegativeInt(value) {
+  const text = String(value ?? '').trim()
+  if (!/^\d+$/.test(text)) return null
+  const parsed = Number(text)
+  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null
+}
+
+export function parsePositiveInt(value) {
+  const parsed = parseNonNegativeInt(value)
+  return parsed !== null && parsed >= 1 ? parsed : null
+}
+
 export function parseMajorToMinor(value) {
   const text = String(value ?? '').trim()
   if (!/^\d+(\.\d{1,2})?$/.test(text)) return null

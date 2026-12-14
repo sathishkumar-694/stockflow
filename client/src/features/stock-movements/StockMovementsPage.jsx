@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { formatDateTime } from '../../app/formatters.js'
+import { formatDateTime, parsePositiveInt } from '../../app/formatters.js'
 import { useResourceQuery } from '../../app/useResourceQuery.js'
 import { AlertBanner, PaginationControls, StatusBadge } from '../../components/UiPrimitives.jsx'
 import { listProducts } from '../products/products.api.js'
@@ -47,8 +47,8 @@ export function StockMovementsPage() {
     event.preventDefault()
     setFormError(null)
 
-    const quantity = Number.parseInt(form.quantity, 10)
-    if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    const quantity = parsePositiveInt(form.quantity)
+    if (quantity === null) {
       setFormError('Quantity must be a whole number of at least 1.')
       return
     }

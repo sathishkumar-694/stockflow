@@ -4,6 +4,7 @@ import {
   formatMinorCurrency,
   minorToMajorInput,
   parseMajorToMinor,
+  parsePositiveInt,
 } from '../../app/formatters.js'
 import { useResourceQuery } from '../../app/useResourceQuery.js'
 import { AlertBanner, PaginationControls, StatusBadge } from '../../components/UiPrimitives.jsx'
@@ -69,9 +70,9 @@ export function PurchaseOrdersPage() {
   }
 
   const draftTotalMinor = lines.reduce((sum, line) => {
-    const qty = Number.parseInt(line.quantity, 10)
+    const qty = parsePositiveInt(line.quantity)
     const cost = parseMajorToMinor(line.unitCost)
-    if (!Number.isSafeInteger(qty) || qty < 1 || cost === null) return sum
+    if (qty === null || cost === null) return sum
     return sum + qty * cost
   }, 0)
 
@@ -85,8 +86,8 @@ export function PurchaseOrdersPage() {
         setFormError('Select a product for every order line.')
         return
       }
-      const quantity = Number.parseInt(line.quantity, 10)
-      if (!Number.isSafeInteger(quantity) || quantity < 1) {
+      const quantity = parsePositiveInt(line.quantity)
+      if (quantity === null) {
         setFormError('Each line quantity must be a whole number of at least 1.')
         return
       }

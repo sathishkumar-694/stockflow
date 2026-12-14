@@ -3,6 +3,7 @@ import {
   formatMinorCurrency,
   minorToMajorInput,
   parseMajorToMinor,
+  parseNonNegativeInt,
 } from '../../app/formatters.js'
 import { useResourceQuery } from '../../app/useResourceQuery.js'
 import { AlertBanner, PaginationControls, StatusBadge } from '../../components/UiPrimitives.jsx'
@@ -92,8 +93,8 @@ export function ProductsPage() {
       return
     }
 
-    const reorderLevel = Number.parseInt(form.reorderLevel, 10)
-    if (!Number.isSafeInteger(reorderLevel) || reorderLevel < 0) {
+    const reorderLevel = parseNonNegativeInt(form.reorderLevel)
+    if (reorderLevel === null) {
       setFormError('Reorder level must be a whole number of 0 or more.')
       return
     }
@@ -111,8 +112,8 @@ export function ProductsPage() {
           version: editingProduct.version,
         })
       } else {
-        const quantity = Number.parseInt(form.quantity, 10)
-        if (!Number.isSafeInteger(quantity) || quantity < 0) {
+        const quantity = parseNonNegativeInt(form.quantity)
+        if (quantity === null) {
           setFormError('Initial quantity must be a whole number of 0 or more.')
           setSaving(false)
           return
@@ -147,7 +148,11 @@ export function ProductsPage() {
       } else {
         await archiveProduct(product.id)
       }
-      reload()
+      if (items.length === 1 && filters.page > 1) {
+        setFilters((prev) => ({ ...prev, page: prev.page - 1 }))
+      } else {
+        reload()
+      }
     } catch (requestError) {
       setActionError(requestError)
     }
@@ -259,6 +264,11 @@ export function ProductsPage() {
                 onChange={(event) => setForm({ ...form, supplierId: event.target.value })}
               >
                 <option value="">No supplier assigned</option>
+                {editingProduct?.supplier && !suppliers.some((s) => s.id === editingProduct.supplier.id) && (
+                  <option value={editingProduct.supplier.id}>
+                    {editingProduct.supplier.name} (Archived)
+                  </option>
+                )}
                 {suppliers.map((supplier) => (
                   <option key={supplier.id} value={supplier.id}>
                     {supplier.name}
