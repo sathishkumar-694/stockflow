@@ -12,7 +12,7 @@ export function validateRequest(schema) {
       return next(new AppError(400, 'INVALID_REQUEST', 'Please review the submitted fields.', {
         details: result.error.issues.map((issue) => ({
           field: issue.path.join('.'),
-          message: 'Invalid value.',
+          message: issue.message || 'Invalid value.',
         })),
       }))
     }

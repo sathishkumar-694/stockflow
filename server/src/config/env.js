@@ -18,3 +18,7 @@ export const env = Object.freeze({
 if (!Number.isInteger(env.port) || env.port < 1 || env.port > 65535) {
   throw new Error('PORT must be an integer between 1 and 65535')
 }
+
+if (env.jwtSecret.length < 32) {
+  throw new Error('JWT_SECRET must be at least 32 characters long')
+}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../../app/api.js'
-import { useAuth } from '../../app/AuthContext.jsx'
+import { useAuth } from '../../app/useAuth.js'
 import { AuthError, AuthField, AuthFrame } from './AuthFrame.jsx'
 
 export function RegisterPage() {

@@ -18,8 +18,17 @@ try {
 async function shutdown(signal) {
   console.info(`${signal} received; shutting down StockFlow API`)
   if (server) {
+    const forceCloseTimer = setTimeout(() => {
+      server.closeAllConnections?.()
+    }, 5000)
+    forceCloseTimer.unref?.()
+
     await new Promise((resolve, reject) => {
-      server.close((error) => (error ? reject(error) : resolve()))
+      server.close((error) => {
+        clearTimeout(forceCloseTimer)
+        if (error) reject(error)
+        else resolve()
+      })
     })
   }
   await disconnectDatabase()

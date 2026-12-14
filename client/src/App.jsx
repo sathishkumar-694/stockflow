@@ -1,8 +1,21 @@
-import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
-import { AuthProvider, useAuth } from './app/AuthContext.jsx'
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
+import { AuthProvider } from './app/AuthContext.jsx'
+import { useAuth } from './app/useAuth.js'
 import { ProtectedRoute } from './app/ProtectedRoute.jsx'
 import { LoginPage } from './features/auth/LoginPage.jsx'
 import { RegisterPage } from './features/auth/RegisterPage.jsx'
+
+function GuestRoute() {
+  const { user, loading } = useAuth()
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
+        Loading workspace…
+      </div>
+    )
+  }
+  return user ? <Navigate to="/app" replace /> : <Outlet />
+}
 
 function InventoryHome() {
   const { user, signOut } = useAuth()
@@ -39,8 +52,10 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/app" replace />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/app" element={<InventoryHome />} />
       </Route>
