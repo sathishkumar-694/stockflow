@@ -5,6 +5,7 @@ import { ProtectedRoute } from './app/ProtectedRoute.jsx'
 import { AppShell } from './components/AppShell.jsx'
 import { LoginPage } from './features/auth/LoginPage.jsx'
 import { RegisterPage } from './features/auth/RegisterPage.jsx'
+import { DashboardPage } from './features/dashboard/DashboardPage.jsx'
 import { ProductsPage } from './features/products/ProductsPage.jsx'
 import { PurchaseOrdersPage } from './features/purchase-orders/PurchaseOrdersPage.jsx'
 import { StockMovementsPage } from './features/stock-movements/StockMovementsPage.jsx'
@@ -22,20 +23,6 @@ function GuestRoute() {
   return user ? <Navigate to="/app" replace /> : <Outlet />
 }
 
-function InventoryHome() {
-  const { user } = useAuth()
-
-  return (
-    <div className="space-y-4">
-      <p className="text-sm font-semibold uppercase tracking-wider text-emerald-700">Inventory workspace</p>
-      <h1 className="text-3xl font-bold tracking-tight">Welcome, {user?.name}</h1>
-      <p className="max-w-2xl text-slate-600">
-        Manage suppliers, products, stock movements, and purchase orders from one workspace.
-      </p>
-    </div>
-  )
-}
-
 function AppRoutes() {
   return (
     <Routes>
@@ -46,7 +33,7 @@ function AppRoutes() {
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
-          <Route path="/app" element={<InventoryHome />} />
+          <Route path="/app" element={<DashboardPage />} />
           <Route path="/app/suppliers" element={<SuppliersPage />} />
           <Route path="/app/products" element={<ProductsPage />} />
           <Route path="/app/movements" element={<StockMovementsPage />} />
