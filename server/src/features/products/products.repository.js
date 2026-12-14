@@ -120,3 +120,4 @@ export async function setProductArchived({ userId, productId, archivedAt }) {
 
   return serializeProduct(doc)
 }
+

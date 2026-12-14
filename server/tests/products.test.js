@@ -169,3 +169,4 @@ describe('products API', () => {
     expect(restoreResponse.status).toBe(200)
   })
 })
+

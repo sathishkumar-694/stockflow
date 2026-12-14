@@ -6,6 +6,7 @@ import { AppShell } from './components/AppShell.jsx'
 import { LoginPage } from './features/auth/LoginPage.jsx'
 import { RegisterPage } from './features/auth/RegisterPage.jsx'
 import { ProductsPage } from './features/products/ProductsPage.jsx'
+import { StockMovementsPage } from './features/stock-movements/StockMovementsPage.jsx'
 import { SuppliersPage } from './features/suppliers/SuppliersPage.jsx'
 
 function GuestRoute() {
@@ -47,6 +48,7 @@ function AppRoutes() {
           <Route path="/app" element={<InventoryHome />} />
           <Route path="/app/suppliers" element={<SuppliersPage />} />
           <Route path="/app/products" element={<ProductsPage />} />
+          <Route path="/app/movements" element={<StockMovementsPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/app" replace />} />

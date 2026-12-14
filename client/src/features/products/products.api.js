@@ -20,3 +20,4 @@ export function archiveProduct(id) {
 export function restoreProduct(id) {
   return apiRequest(`/products/${id}/restore`, { method: 'POST' })
 }
+

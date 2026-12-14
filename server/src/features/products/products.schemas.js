@@ -66,3 +66,4 @@ export const updateProductSchema = z.object({
   }).strict(),
   query: emptyObjectSchema,
 }).strict()
+

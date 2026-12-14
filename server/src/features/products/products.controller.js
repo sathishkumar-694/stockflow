@@ -48,3 +48,4 @@ export async function restore(request, response) {
   })
   response.status(200).json({ data: { product } })
 }
+
